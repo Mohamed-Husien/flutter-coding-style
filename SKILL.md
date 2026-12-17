@@ -77,6 +77,7 @@ Use when starting a fresh Flutter project or setting up Clean Architecture on an
    - `lib/core/widgets/` (`custom_button.dart`, `custom_text_form_field.dart`, `custom_cached_network_image.dart`, `custom_app_bar.dart`)
    - `lib/main.dart` wired with `CustomBlocObserver`, `Prefes.init()`, `setupGetit()`, localization, theme, and `onGenerateRoute`.
    - Project `.agents/AGENTS.md` (using [project_rules_template.md](./references/project_rules_template.md)) so Antigravity auto-enforces all architecture, UI, and production rules in every future session.
+   - Project `README.md` at the repo root documenting the architecture, layers, state management, DI, routing, and coding standards for team onboarding on GitHub.
 
 ### Workflow 2: Feature Discovery & Scaffolding (`lib/features/<name>/`)
 
@@ -113,4 +114,5 @@ Before completing **any** Flutter coding task:
 - [ ] No direct `Navigator.push(MaterialPageRoute(...))`; uses `Navigator.pushNamed` + `onGenerateRoute`.
 - [ ] Uses `fpdart` (`Either<Failure, T>`) in `domain/` and `data/` repos (never `dartz`).
 - [ ] Follows [production_best_practices.md](./references/production_best_practices.md) when handling SVGs, image compression, background uploads, sharing, iOS keyboard toolbars, launcher/dynamic icons, feature tours, or security/timeouts.
+- [ ] Keep the project's `README.md` up to date (architecture, setup, and coding conventions) before pushing to GitHub so teammates can onboard smoothly.
 - [ ] Run `flutter analyze` (or `dart analyze`) and any generated unit tests (`flutter test`) after edits and verify clean output.
