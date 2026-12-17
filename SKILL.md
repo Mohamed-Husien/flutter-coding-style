@@ -76,7 +76,7 @@ Use when starting a fresh Flutter project or setting up Clean Architecture on an
    - `lib/core/utils/` (`app_colors.dart`, `app_text_styles.dart`, `app_decorations.dart`, `app_images.dart`, `validator_class.dart`, `constants.dart`)
    - `lib/core/widgets/` (`custom_button.dart`, `custom_text_form_field.dart`, `custom_cached_network_image.dart`, `custom_app_bar.dart`)
    - `lib/main.dart` wired with `CustomBlocObserver`, `Prefes.init()`, `setupGetit()`, localization, theme, and `onGenerateRoute`.
-   - Project `.agents/AGENTS.md` summarizing project-specific rules.
+   - Project `.agents/AGENTS.md` (using [project_rules_template.md](./references/project_rules_template.md)) so Antigravity auto-enforces all architecture, UI, and production rules in every future session.
 
 ### Workflow 2: Feature Discovery & Scaffolding (`lib/features/<name>/`)
 
@@ -87,7 +87,7 @@ Use when adding a new feature or extending an existing one.
 2. **Run Brief Feature Q&A** (1 short turn):
    - **Purpose & Screens:** What views/dialogs are needed?
    - **Operations / Use Cases:** List expected operations (Strict Clean Architecture `use_cases/` is **ON by default**; confirm only if it's a pure UI feature to skip `domain/`).
-   - **Data Sources:** Remote API/DB needed? Local caching/pagination/drafts needed (`LocalDataSource`)?
+   - **Data Sources:** Remote API/DB needed? Local caching/pagination/drafts needed (`LocalDataSource`)? Building UI-first before backend readiness (`MockDataSource` — see [production_best_practices.md](./references/production_best_practices.md))?
    - **Unit Tests:** Generate a `test/features/<name>/` skeleton (`mocktail` + `bloc_test`)?
 3. **Generate Feature Files** using [feature_templates.md](./references/feature_templates.md) & [testing_templates.md](./references/testing_templates.md):
    - `domain/entities/`, `domain/repos/`, `domain/use_cases/`
@@ -112,4 +112,5 @@ Before completing **any** Flutter coding task:
 - [ ] `CustomButton` / core widgets from `lib/core/widgets/` are used instead of raw `ElevatedButton` / `TextButton` / `TextFormField`.
 - [ ] No direct `Navigator.push(MaterialPageRoute(...))`; uses `Navigator.pushNamed` + `onGenerateRoute`.
 - [ ] Uses `fpdart` (`Either<Failure, T>`) in `domain/` and `data/` repos (never `dartz`).
+- [ ] Follows [production_best_practices.md](./references/production_best_practices.md) when handling SVGs, image compression, background uploads, sharing, iOS keyboard toolbars, launcher/dynamic icons, feature tours, or security/timeouts.
 - [ ] Run `flutter analyze` (or `dart analyze`) and any generated unit tests (`flutter test`) after edits and verify clean output.

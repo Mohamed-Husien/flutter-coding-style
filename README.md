@@ -23,6 +23,9 @@ Synthesized from production mobile and desktop Flutter projects (`clean_arche_bo
    - **`Cubit` / `Bloc`** for state management + **`get_it`** for dependency injection.
    - **`onGenerateRoute`** centralized routing (with optional RBAC guard; `go_router` when web/deep linking requires it).
    - **Unit Test Templates** (`mocktail` + `bloc_test`) for UseCases, Repositories (Remote + Local DataSources), and Cubits.
+5. **Production & Package Guardrails**
+   - Build-time SVG compilation (`vector_graphics_compiler` + `colorFilter`), WebP image compression (`flutter_image_compress`), background transfers (`background_downloader`), `share_plus`, `keyboard_actions` v5+, `launcher_icons` / `dynamic_app_icon`, `showcaseview` v5+, OWASP-aligned client security, and UI-first `MockDataSource`.
+   - Auto-generates `.agents/AGENTS.md` in new projects so rules stay active automatically.
 
 ---
 
@@ -37,6 +40,8 @@ flutter-coding-style/
     ├── core_templates.md
     ├── feature_templates.md
     ├── figma_token_extraction.md
+    ├── production_best_practices.md
+    ├── project_rules_template.md
     ├── testing_templates.md
     └── ui_and_styling_rules.md
 ```
