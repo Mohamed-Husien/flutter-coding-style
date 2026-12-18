@@ -42,6 +42,7 @@ flutter-coding-style/
     ├── figma_token_extraction.md
     ├── production_best_practices.md
     ├── project_rules_template.md
+    ├── responsive_and_adaptive.md
     ├── testing_templates.md
     └── ui_and_styling_rules.md
 ```

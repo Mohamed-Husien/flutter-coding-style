@@ -114,5 +114,6 @@ Before completing **any** Flutter coding task:
 - [ ] No direct `Navigator.push(MaterialPageRoute(...))`; uses `Navigator.pushNamed` + `onGenerateRoute`.
 - [ ] Uses `fpdart` (`Either<Failure, T>`) in `domain/` and `data/` repos (never `dartz`).
 - [ ] Follows [production_best_practices.md](./references/production_best_practices.md) when handling SVGs, image compression, background uploads, sharing, iOS keyboard toolbars, launcher/dynamic icons, feature tours, or security/timeouts.
+- [ ] Follows [responsive_and_adaptive.md](./references/responsive_and_adaptive.md) (uses `MediaQuery.sizeOf(context)` — never `MediaQuery.of(context)`, `LayoutBuilder`/`AdaptiveLayout`, and overflow-safe layouts).
 - [ ] Keep the project's `README.md` up to date (architecture, setup, and coding conventions) before pushing to GitHub so teammates can onboard smoothly.
 - [ ] Run `flutter analyze` (or `dart analyze`) and any generated unit tests (`flutter test`) after edits and verify clean output.

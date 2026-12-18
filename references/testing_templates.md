@@ -191,3 +191,48 @@ void main() {
   );
 }
 ```
+
+---
+
+## 4. Widget Test (`test/features/items/presentation/views/items_view_test.dart`)
+
+```dart
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:<app_name>/features/items/domain/entities/item_entity.dart';
+import 'package:<app_name>/features/items/presentation/manager/items_cubit/items_cubit.dart';
+import 'package:<app_name>/features/items/presentation/manager/items_cubit/items_state.dart';
+import 'package:<app_name>/features/items/presentation/views/widgets/items_view_body.dart';
+
+class MockItemsCubit extends MockCubit<ItemsState> implements ItemsCubit {}
+
+void main() {
+  late MockItemsCubit mockCubit;
+
+  setUp(() {
+    mockCubit = MockItemsCubit();
+  });
+
+  Widget createWidgetUnderTest() {
+    return MaterialApp(
+      home: BlocProvider<ItemsCubit>.value(
+        value: mockCubit,
+        child: const Scaffold(body: ItemsViewBody()),
+      ),
+    );
+  }
+
+  testWidgets('renders items list when state is ItemsSuccess', (tester) async {
+    when(() => mockCubit.state).thenReturn(
+      ItemsSuccess(const [ItemEntity(id: '1', title: 'Sample Item')]),
+    );
+
+    await tester.pumpWidget(createWidgetUnderTest());
+
+    expect(find.text('Sample Item'), findsOneWidget);
+  });
+}
+```
